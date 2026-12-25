@@ -1,40 +1,60 @@
 <div align="center">
 
-# ScreenMerge
+<img src="docs/marca/logo.svg" alt="Logo: ScreenMerge" width="120" />
 
-**Dois monitores 1920×1080 viram uma tela só de 3840×1080 no macOS.**
+# ScreenMerge: dois monitores viram uma tela só no macOS
 
-App nativo de barra de menus, gratuito, que faz o que o recurso pago de junção de telas do BetterDisplay Pro faz: o macOS passa a enxergar um único monitor ultrawide, com tela cheia, Dock e Spaces atravessando a emenda.
+**Duas telas de 1920×1080 passam a ser um ultrawide de 3840×1080.**
 
-![Swift](https://img.shields.io/badge/Swift_5.9-F05138?style=flat-square&logo=swift&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS_14+-000000?style=flat-square&logo=apple&logoColor=white)
-![ScreenCaptureKit](https://img.shields.io/badge/ScreenCaptureKit-60_fps-1F6FEB?style=flat-square)
-![Licença](https://img.shields.io/badge/licença-MIT-111827?style=flat-square)
+Aplicativo nativo da barra de menus, em Swift. Cria um monitor virtual, captura com o ScreenCaptureKit e desenha cada metade num monitor, com tela cheia, Dock e Spaces atravessando a emenda.
+
+🔗 **Site do autor:** [www.estevamsouza.com.br](https://www.estevamsouza.com.br)
+
+> 🤝 **Vai continuar o projeto (você ou outro agente/dev)?** O aplicativo inteiro está em `Sources/main.swift`. A captura usa IOSurface sem cópia: qualquer conversão de pixel no caminho derruba os 60 quadros por segundo.
+
+<br/>
+
+![Swift 5.9](https://img.shields.io/badge/Swift_5.9-F05138?style=for-the-badge&logo=swift&logoColor=white)
+![macOS 14+](https://img.shields.io/badge/macOS_14%2B-000000?style=for-the-badge&logo=apple&logoColor=white)
+![ScreenCaptureKit](https://img.shields.io/badge/ScreenCaptureKit-1F6FEB?style=for-the-badge&logoColor=white)
+![MIT](https://img.shields.io/badge/MIT-111827?style=for-the-badge&logoColor=white)
 
 </div>
 
-> **Vai continuar o projeto (pessoa ou agente de IA)?** O app inteiro está em `Sources/main.swift`. A captura usa IOSurface
-> sem cópia: evite qualquer conversão de pixel no caminho entre a captura e os overlays, ou os 60 fps caem.
+---
+
+## 📑 Sumário
+
+1. [O que é](#-o-que-é)
+2. [É um SaaS ou Micro-SaaS?](#-é-um-saas-ou-micro-saas)
+3. [Em números](#-em-números)
+4. [Como funciona em 30 segundos](#-como-funciona-em-30-segundos)
+5. [O que é](#-o-que-é-1)
+6. [Como funciona por dentro](#-como-funciona-por-dentro)
+7. [Requisitos](#-requisitos)
+8. [Instalação](#-instalação)
+9. [Uso](#-uso)
+10. [Arquitetura](#-arquitetura)
+11. [Problemas comuns](#-problemas-comuns)
+12. [Limitações](#-limitações)
+13. [Perguntas frequentes](#-perguntas-frequentes)
+14. [Licença](#-licença)
 
 ---
 
-## Sumário
+## 🎯 O que é
 
-1. [Em números](#em-números)
-2. [Como funciona em 30 segundos](#como-funciona-em-30-segundos)
-3. [O que é](#o-que-é)
-4. [Como funciona por dentro](#como-funciona-por-dentro)
-5. [Requisitos](#requisitos)
-6. [Instalação](#instalação)
-7. [Uso](#uso)
-8. [Arquitetura](#arquitetura)
-9. [Problemas comuns](#problemas-comuns)
-10. [Limitações](#limitações)
-11. [Licença](#licença)
+App nativo para macOS que junta dois monitores 1920x1080 num único display virtual de 3840x1080 sem emenda. Captura o display virtual a 60 fps com ScreenCaptureKit, renderiza cada metade num monitor, move as janelas e prende o cursor. Alternativa gratuita ao BetterDisplay Pro.
 
 ---
 
-## Em números
+## 🏷 É um SaaS ou Micro-SaaS?
+
+Aplicativo gratuito. Não tem conta, plano nem cobrança.
+
+---
+
+## 📊 Em números
 
 | Item | Quantidade |
 |---|---|
@@ -46,7 +66,7 @@ App nativo de barra de menus, gratuito, que faz o que o recurso pago de junção
 
 ---
 
-## Como funciona em 30 segundos
+## ⚡ Como funciona em 30 segundos
 
 1. O BetterDisplay CLI cria um display virtual de 3840×1080, que o macOS trata como um monitor só.
 2. O ScreenCaptureKit captura esse display a 60 fps.
@@ -55,7 +75,7 @@ App nativo de barra de menus, gratuito, que faz o que o recurso pago de junção
 
 ---
 
-## O que é
+## 📌 O que é
 
 Quem liga dois monitores Full HD num Mac (por DisplayLink, dock USB-C ou adaptador) recebe duas telas separadas:
 uma janela em tela cheia ocupa só uma delas e a emenda no meio interrompe qualquer coisa larga, como uma linha do
@@ -71,7 +91,7 @@ desenha nele e mostra a metade esquerda num monitor e a metade direita no outro.
 
 ---
 
-## Como funciona por dentro
+## ⚡ Como funciona por dentro
 
 ```mermaid
 flowchart LR
@@ -96,7 +116,7 @@ virtual é destruído.
 
 ---
 
-## Requisitos
+## 💻 Requisitos
 
 | Item | Detalhe |
 |---|---|
@@ -113,7 +133,7 @@ brew install waydabber/betterdisplay/betterdisplaycli
 
 ---
 
-## Instalação
+## 💻 Instalação
 
 ### 1. Compilar
 
@@ -173,7 +193,7 @@ xattr -cr "$APP"
 
 ---
 
-## Uso
+## 💻 Uso
 
 | Ação | Como |
 |---|---|
@@ -190,7 +210,7 @@ automaticamente, crie um atalho no app Atalhos que rode o comando `open` acima.
 
 ---
 
-## Arquitetura
+## 🧠 Arquitetura
 
 Tudo está em [`Sources/main.swift`](Sources/main.swift), dividido por `// MARK:`:
 
@@ -214,7 +234,7 @@ Decisões que valem saber antes de mexer:
 
 ---
 
-## Problemas comuns
+## 🩹 Problemas comuns
 
 | Sintoma | Causa e saída |
 |---|---|
@@ -230,7 +250,7 @@ Para ver o log: rode o binário direto, `/Applications/ScreenMerge.app/Contents/
 
 ---
 
-## Limitações
+## 📌 Limitações
 
 - Feito para dois monitores iguais de 1920×1080; outras resoluções exigem mudar o tamanho do display virtual.
 - Depende do BetterDisplay para criar o display virtual (a API pública do macOS não cria um).
@@ -239,6 +259,27 @@ Para ver o log: rode o binário direto, `/Applications/ScreenMerge.app/Contents/
 
 ---
 
-## Licença
+## ❓ Perguntas frequentes
 
-MIT.
+**Serve para monitores de tamanhos diferentes?**
+Foi feito para dois monitores iguais de 1920×1080. Veja **Limitações**.
+
+**Por que o macOS pede permissão de gravação de tela?**
+O aplicativo precisa ler o monitor virtual para desenhá-lo nos dois monitores. Nada é gravado nem enviado.
+
+**Substitui o BetterDisplay Pro?**
+Só no recurso de juntar telas.
+
+---
+
+## 📄 Licença
+
+MIT, conforme declarado pelo autor. O arquivo `LICENSE` ainda não foi incluído no repositório.
+
+---
+
+<div align="center">
+
+Feito por [Estevam Souza](https://www.estevamsouza.com.br)
+
+</div>
